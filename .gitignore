@@ -1,0 +1,11 @@
+# Generated backup archives
+backups/*.tar.gz
+
+# Backup logs
+logs/*.log
+
+# Restored data
+restore/
+
+# Temporary/test files
+test_data/
