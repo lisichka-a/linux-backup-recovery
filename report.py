@@ -49,13 +49,16 @@ if latest_success is not None:
     age = datetime.now() - backup_time
     age_hours = age.total_seconds() / 3600
 
-    report_lines.append(f"Latest successful backup: {latest_success}")
-    report_lines.append(f"Hours since latest successful backup: {age_hours:.1f}")
+    if age_hours < 0:
+        report_lines.append("WARNING: Backup timestamp is in the future")
+        health_failed = True
 
-    if age_hours > 24:
+    elif age_hours > 24:
+        report_lines.append(f"Hours since latest successful backup: {age_hours:.1f}")
         report_lines.append("Status: WARNING - Backup is older than 24 hours")
         health_failed = True
     else:
+        report_lines.append(f"Hours since latest successful backup: {age_hours:.1f}")
         report_lines.append("Status: Recent")
 else:
     report_lines.append("Latest successful backup: None")
