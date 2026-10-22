@@ -9,3 +9,10 @@ restore/
 
 # Temporary/test files
 test_data/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Generated reports
+reports/backup_report.txt
