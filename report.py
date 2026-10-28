@@ -1,9 +1,12 @@
 import glob
-from datetime import datetime
+import json
+import os
 import sys
+from datetime import datetime
 success_count = 0
 failure_count = 0
 deletion_count = 0
+failure_details = []
 health_failed = False
 latest_success = None
 log_file_path = sys.argv[1] if len(sys.argv) > 1 else "logs/backup.log"
@@ -21,15 +24,13 @@ try:
                     print("WARNING: Skipping malformed success entry:", line)
             elif "Backup failed" in line:
                 failure_count += 1
+                failure_details.append(line)
             elif "Backup deleted" in line:
                 deletion_count += 1
 
 except FileNotFoundError:
     print(f"ERROR: Log file not found: {log_file_path}")
     sys.exit(1)
-
-retained_count = len(glob.glob("backups/backup_*.tar.gz"))
-
 
 retained_count = len(glob.glob("backups/backup_*.tar.gz"))
 
@@ -42,6 +43,7 @@ report_lines.append(f"Currently retained backups: {retained_count}")
 
 report_lines.append("\n=== LATEST BACKUP STATUS ===")
 
+age_hours = None
 if latest_success is not None:
     backup_time = datetime.strptime(
         latest_success, "%Y-%m-%d_%H-%M-%S"
@@ -66,28 +68,40 @@ else:
     health_failed = True
 report_lines.append("\n=== FAILURE DETAILS ===")
 
-if failure_count > 0:
+if failure_details:
     health_failed = True
-    with open(log_file_path, "r") as log_file:
-        for line in log_file:
-            if "Backup failed" in line:
-                report_lines.append(line.strip())
+    report_lines.extend(failure_details)
 else:
     report_lines.append("No backup failures recorded.")
+
+backup_report = {
+    "successful_backups": success_count,
+    "failed_backups": failure_count,
+    "failure_details": failure_details,
+    "retention_deletions": deletion_count,
+    "retained_backups": retained_count,
+    "latest_successful_backup": latest_success,
+    "hours_since_latest_successful_backup": (
+        round(age_hours, 1)
+        if age_hours is not None and age_hours >= 0
+        else None
+    ),
+    "health_status": "WARNING" if health_failed else "HEALTHY"
+}
 
 report_text = "\n".join(report_lines)
 
 print(report_text)
 
-import os
 os.makedirs("reports", exist_ok=True)
 
 with open("reports/backup_report.txt", "w") as report_file:
     report_file.write(report_text + "\n")
 
+with open("reports/backup_report.json", "w") as json_file:
+    json.dump(backup_report, json_file, indent=4)
 print("\nReport saved to reports/backup_report.txt")
 
-import sys
 
 if health_failed:
     sys.exit(1)

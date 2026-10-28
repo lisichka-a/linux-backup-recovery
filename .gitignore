@@ -15,4 +15,4 @@ __pycache__/
 *.py[cod]
 
 # Generated reports
-reports/backup_report.txt
+reports/
