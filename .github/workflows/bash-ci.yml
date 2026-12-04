@@ -22,3 +22,12 @@ jobs:
 
       - name: ShellCheck
         run: shellcheck -x backup.sh restore.sh
+  docker-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t linux-backup-recovery-api .
