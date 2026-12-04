@@ -14,7 +14,7 @@ try:
     with open(log_file_path, "r") as log_file:
         for line in log_file:
             line = line.strip()
-            if "Backup created successfully" in line:
+            if "Backup created" in line and "successfully" in line:
                 try:
                     timestamp = line.split(" at ", 1)[1].split(": ", 1)[0]
                     datetime.strptime(timestamp, "%Y-%m-%d_%H-%M-%S")

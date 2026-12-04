@@ -16,3 +16,7 @@ __pycache__/
 
 # Generated reports
 reports/
+
+# Python virtual environment and cache
+venv/
+*.pyc

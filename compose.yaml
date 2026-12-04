@@ -1,0 +1,9 @@
+services:
+  backup-api:
+    build: .
+    container_name: backup-api
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./reports:/app/reports:ro
+    restart: unless-stopped
