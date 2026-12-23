@@ -198,19 +198,46 @@ GitHub Actions is configured to run two jobs:
 
 The workflow runs automatically on pushes and pull requests.
 
+## AWS EC2 Deployment
+
+The application was successfully deployed on an Ubuntu AWS EC2 instance.
+
+- Connected to the EC2 instance securely using SSH.
+- Installed Docker and Docker Compose.
+- Cloned the project repository onto the EC2 instance.
+- Generated backup files and backup health reports.
+- Built and deployed the Flask API using Docker Compose.
+- Verified the `/health` and `/report` endpoints.
+- Tested remote API access through SSH port forwarding.
+- Restricted inbound SSH access using an EC2 Security Group.
+
+## Deployment Screenshots
+
+### AWS EC2 Instance
+![AWS EC2 Instance](screenshots/ec2-instance.jpeg)
+
+### Docker and API Testing
+![API Testing](screenshots/api-testing.jpeg)
+
+### Remote API Access
+![Remote API Access](screenshots/remote-api-access.jpeg)
+
+### GitHub Actions Workflow
+![GitHub Actions](screenshots/github-actions.jpeg)
+
+### GitHub Actions Job Details
+![GitHub Actions Job Details](screenshots/github-actions-details.jpeg)
+
 ## Future Improvements
 
 - Integrate AWS S3 for cloud backup storage.
-- Deploy the Flask API on an AWS EC2 instance.
 - Automate cloud backup uploads using AWS CLI.
 - Extend CI/CD to automate cloud deployment.
 - Explore infrastructure automation using Terraform.
 
 ## Project Status
 
-Implemented: Linux backup and recovery, backup reporting, Flask API, Docker, Docker Compose and GitHub Actions CI.
-
-Cloud deployment and cloud storage integration are planned enhancements.
+Implemented: Linux backup and recovery, backup reporting, Flask API, Docker, Docker Compose, GitHub Actions CI and AWS EC2 deployment.
 
 ## Author
 
