@@ -228,6 +228,11 @@ The application was successfully deployed on an Ubuntu AWS EC2 instance.
 ### GitHub Actions Job Details
 ![GitHub Actions Job Details](screenshots/github-actions-details.jpeg)
 
+## AI report summary
+`explain.py` sends the backup report to the Gemini API and returns a plain-language summary with a suggested action.
+
+Set `GEMINI_API_KEY` and `GEMINI_MODEL`, then run:
+`python3 explain.py reports/backup_report.txt`
 ## Future Improvements
 
 - Integrate AWS S3 for cloud backup storage.
